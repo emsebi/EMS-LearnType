@@ -40,7 +40,7 @@ jobs:
             await p.screenshot({path:'english.png',fullPage:true});
             const text=await p.locator('#target').innerText();
             await p.locator('#target').click();
-            await p.keyboard.type(text);
+            await p.keyboard.type(text,{delay:85});
             await p.waitForFunction(()=>document.querySelector('#progress').value===1);
             await p.reload();
             await p.locator('#app').waitFor({state:'visible'});
