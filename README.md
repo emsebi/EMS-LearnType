@@ -15,6 +15,14 @@ A free, self-hosted touch-typing trainer for Persian and English, with individua
 - صدای کلید و تم روشن/تاریک | Key sounds and light/dark mode
 - گواهی تصویری داخلی پایان دوره | Downloadable internal completion certificate
 
+## نمای محیط تمرین | Live practice preview
+
+[تصاویر واقعی فارسی و انگلیسی با سرعت زنده WPM | Real browser screenshots with live WPM](https://github.com/emsebi/EMS-LearnType/actions/runs/46409621150)
+
+تمرین حروف و کلمات بدون اعداد است؛ تمرین اعداد جداگانه و اختیاری است. اعداد فارسی، عربی و انگلیسی در ورودی معادل‌سازی می‌شوند. صدا از نوع ضربه کوتاه کلید است.
+
+Letter and word lessons exclude digits. Optional number practice accepts Persian, Arabic and ASCII digits. Keystrokes use a short percussive click.
+
 ## نصب | Install
 ```bash
 git clone https://github.com/emsebi/EMS-LearnType.git
