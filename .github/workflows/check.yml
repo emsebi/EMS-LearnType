@@ -11,6 +11,10 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - name: Validate installer and configurable port
+        run: |
+          bash -n install.sh
+          EMS_PANEL_PORT=18095 docker compose config | grep 'published: "18095"'
       - run: docker compose up -d --build
       - run: |
           for n in $(seq 1 30); do curl -fsS http://localhost:8095/ && break; sleep 2; done
