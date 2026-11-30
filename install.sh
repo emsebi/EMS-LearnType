@@ -26,6 +26,12 @@ if ! docker info >/dev/null 2>&1; then
   if [[ "$mode" == install ]] && command -v systemctl >/dev/null; then as_root systemctl enable --now docker || true; fi
   docker info >/dev/null 2>&1 || die "Cannot access Docker. Run this script with sudo or fix Docker daemon permissions."
 fi
+# Reuse the Compose project already associated with this checkout (including -p installs).
+if [[ -z "${COMPOSE_PROJECT_NAME:-}" ]]; then
+  mapfile -t existing_projects < <(docker ps -a --filter "label=com.docker.compose.project.working_dir=$PWD" --filter "label=com.docker.compose.service=learntype" --format '{{.Label "com.docker.compose.project"}}' | sort -u)
+  if (( ${#existing_projects[@]} > 1 )); then die "More than one Compose project uses this checkout; specify COMPOSE_PROJECT_NAME explicitly."; fi
+  if (( ${#existing_projects[@]} == 1 )); then export COMPOSE_PROJECT_NAME="${existing_projects[0]}"; fi
+fi
 if [[ "$mode" == update ]]; then
   git pull --ff-only
   docker compose up -d --build
