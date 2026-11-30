@@ -44,7 +44,7 @@ def progress():
     d=request.get_json()
     try:
         l=d["lang"]; i=int(d["lesson"]); w=float(d["wpm"]); a=float(d["accuracy"])
-        if l not in ("fa","en") or not 0<=i<(17 if l=="fa" else 15) or not 0<=w<=350 or not 90<=a<=100: raise ValueError()
+        if l not in ("fa","en") or not 0<=i<(16 if l=="fa" else 14) or not 0<=w<=350 or not 90<=a<=100: raise ValueError()
     except (ValueError,TypeError,KeyError): return jsonify(error="invalid result"),400
     with db() as c:
         c.execute("INSERT INTO progress VALUES(?,?,?,?,?) ON CONFLICT(uid,lang,lesson) DO UPDATE SET wpm=max(wpm,excluded.wpm),accuracy=max(accuracy,excluded.accuracy)",(session["uid"],l,i,w,a))
