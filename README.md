@@ -24,6 +24,7 @@ A lightweight, self-hosted, multi-user typing trainer. Learn at your own pace, w
 | تمرین اختیاری اعداد با پذیرش 7، ۷ و ٧ | Optional number practice with equivalent digit forms |
 | حساب مستقل و ذخیره پیشرفت هر کاربر | Individual accounts and saved progress |
 | تم روشن و تاریک | Light and dark themes |
+| تنظیم خودکار صفحه تمرین بر اساس عرض و ارتفاع پنجره | Responsive practice layout for different viewport sizes |
 | تصویر گواهی داخلی پایان دوره | Downloadable internal completion certificate |
 
 حداقل دقت قبولی هر درس ۹۰٪ است. گواهی پایان دوره داخلی و غیررسمی است.
