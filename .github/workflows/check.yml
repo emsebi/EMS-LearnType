@@ -1,0 +1,58 @@
+name: Build and browser smoke test
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up -d --build
+      - run: |
+          for n in $(seq 1 30); do curl -fsS http://localhost:8095/ && break; sleep 2; done
+          curl -fsS http://localhost:8095/static/keyboard-guide.svg >/dev/null
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - name: Test accounts, practice and screenshot
+        run: |
+          node <<'JS'
+          const {chromium}=require('playwright');
+          (async()=>{
+            const b=await chromium.launch({headless:true});
+            const p=await b.newPage({viewport:{width:1440,height:1000}});
+            p.on('pageerror',e=>{console.error(e);process.exitCode=1});
+            await p.goto('http://localhost:8095/');
+            await p.locator('#intro img').waitFor();
+            await p.screenshot({path:'welcome.png',fullPage:true});
+            await p.locator('#username').fill('smoke-test');
+            await p.locator('#password').fill('smoke-password-123');
+            await p.locator('#name').fill('Demo learner');
+            await p.locator('#register').click();
+            await p.locator('#app').waitFor({state:'visible'});
+            await p.screenshot({path:'persian.png',fullPage:true});
+            await p.selectOption('#lang','en');
+            await p.screenshot({path:'english.png',fullPage:true});
+            const text=await p.locator('#target').innerText();
+            await p.locator('#target').click();
+            await p.keyboard.type(text);
+            await p.waitForFunction(()=>document.querySelector('#progress').value===1);
+            await p.reload();
+            await p.locator('#app').waitFor({state:'visible'});
+            await p.selectOption('#lang','en');
+            if(await p.locator('#lesson').inputValue()!=='1')throw Error('Progress was not restored');
+            await b.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-screenshots
+          path: '*.png'
+      - if: always()
+        run: docker compose down -v
