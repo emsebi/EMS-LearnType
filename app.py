@@ -130,6 +130,25 @@ def admin_manage():
             else: return error("Invalid action",400)
     return jsonify(ok=True)
 
+@app.post("/api/admin/profile")
+def admin_profile():
+    d=payload()
+    username=d.get("username",""); name=d.get("name",""); old=d.get("current_password",""); new=d.get("new_password","")
+    if not all(isinstance(v,str) for v in (username,name,old,new)): return error("Invalid account details",400)
+    username=username.strip(); name=name.strip()
+    if not username or len(username)>64 or not name or len(name)>100 or (new and not valid_password(new)): return error("اطلاعات نامعتبر / Invalid account details",400)
+    with db() as c:
+        c.execute("BEGIN IMMEDIATE")
+        admin=current(c)
+        if not admin or admin["role"]!="admin": return error("دسترسی مدیر لازم است / Admin required",403)
+        row=c.execute("SELECT password FROM users WHERE id=?",(admin["id"],)).fetchone()
+        if not check_password_hash(row["password"],old): return error("رمز فعلی اشتباه است / Incorrect current password",401)
+        try:
+            c.execute("UPDATE users SET username=?,name=?,password=?,session_token=? WHERE id=?",(username,name,generate_password_hash(new) if new else row["password"],secrets.token_hex(24),admin["id"]))
+        except sqlite3.IntegrityError: return error("نام کاربری تکراری / Username already exists",409)
+        signin(c,admin["id"])
+    return jsonify(ok=True)
+
 @app.post("/api/progress")
 def progress():
     d=payload()
@@ -159,8 +178,29 @@ def recover_admin(username):
         if changed!=1: sys.exit("Account no longer exists.")
     print("Administrator password reset. Account and lesson progress preserved.")
 
+def initialize_admin():
+    if not sys.stdin.isatty(): sys.exit("Interactive terminal required.")
+    with db() as c:
+        state=setup_state(c)
+    if state=="ready":
+        print("Administrator already configured; keeping existing account.")
+        return
+    if state=="recovery":
+        sys.exit("Existing accounts found. Run python app.py admin USERNAME to recover an existing account.")
+    username=input("Administrator username [admin]: ").strip() or "admin"
+    name=input("Administrator display name [Administrator]: ").strip() or "Administrator"
+    p=getpass.getpass("Administrator password (minimum 8 characters): ")
+    if not valid_credentials(username,p,name) or p!=getpass.getpass("Repeat password: "): sys.exit("Invalid account details or passwords do not match.")
+    with db() as c:
+        c.execute("BEGIN IMMEDIATE")
+        if setup_state(c)!="new": sys.exit("Setup state changed; no account was modified.")
+        add_user(c,username,p,name,"admin")
+    print("Administrator created.")
+
 if __name__=="__main__":
     if len(sys.argv)==3 and sys.argv[1]=="admin":
         recover_admin(sys.argv[2])
+    elif len(sys.argv)==2 and sys.argv[1]=="init-admin":
+        initialize_admin()
     else:
-        sys.exit("Usage: python app.py admin USERNAME")
+        sys.exit("Usage: python app.py init-admin | admin USERNAME")
