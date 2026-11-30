@@ -1,53 +1,92 @@
 # EMS-LearnType
-**EMS-LearnType** یک برنامه رایگان و مستقل برای یادگیری تایپ ده‌انگشتی فارسی و انگلیسی است؛ هر کاربر حساب جداگانه دارد و می‌تواند آموزش را از درس بعدی ادامه دهد.
 
-Self-hosted Persian and English touch typing trainer by EMSebi. Independent project, inspired by Typeo's training concept, without copying its assets or course content.
+**آموزش رایگان تایپ ده‌انگشتی فارسی و انگلیسی | Free Persian & English touch typing**
 
-![Original bilingual keyboard guide — تصویر راهنمای صفحه کلید](static/keyboard-guide.svg)
+یک برنامه سبک، مستقل و چندکاربره برای یادگیری تایپ و افزایش سرعت؛ بدون تبلیغات، اشتراک یا نیاز به اینترنت پس از نصب.
 
-## معرفی | About
+A lightweight, self-hosted, multi-user typing trainer. Learn at your own pace, without ads or subscriptions.
 
-A free, self-hosted touch-typing trainer for Persian and English, with individual accounts and persistent lesson progress.
+![Bilingual keyboard and finger guide](static/keyboard-guide.svg)
 
-- آموزش حروف و کلمات مرحله‌ای | Progressive letter and word exercises
-- تمرین متن بلند و کلمات پرکاربرد | Long passages and common words
-- نمایش سرعت، دقت، خطا و کیبورد رنگی | Live WPM, accuracy, errors and finger hints
-- صدای کلید و تم روشن/تاریک | Key sounds and light/dark mode
-- گواهی تصویری داخلی پایان دوره | Downloadable internal completion certificate
+[تصاویر واقعی پنل فارسی، انگلیسی و مدیریت کاربران | Real practice & admin screenshots (ZIP)](https://github.com/emsebi/EMS-LearnType/actions/runs/46419313575/artifacts/15377578981)
 
-## نمای محیط تمرین | Live practice preview
+## امکانات | Features
 
-[تصاویر واقعی فارسی و انگلیسی با سرعت زنده WPM | Real browser screenshots with live WPM](https://github.com/emsebi/EMS-LearnType/actions/runs/46409621150)
+| فارسی | English |
+| --- | --- |
+| آموزش مرحله‌ای حروف فارسی و انگلیسی | Progressive Persian & English letter lessons |
+| تمرین کلمات واقعی با حروف آموزش‌داده‌شده | Real words using learned letters |
+| کلمات پرکاربرد، متن طولانی و متن دلخواه | Common words, long passages and custom text |
+| کیبورد رنگی و راهنمای انگشت مناسب | Color-coded keyboard and finger hints |
+| نمایش سرعت، دقت، زمان و خطا | Live WPM, accuracy, time and errors |
+| توقف روی حرف اشتباه تا اصلاح آن | Error highlighting and correction |
+| صدای ضربه کلید، قابل خاموش کردن | Optional percussive keystroke sound |
+| تمرین اختیاری اعداد با پذیرش 7، ۷ و ٧ | Optional number practice with equivalent digit forms |
+| حساب مستقل و ذخیره پیشرفت هر کاربر | Individual accounts and saved progress |
+| تم روشن و تاریک | Light and dark themes |
+| تصویر گواهی داخلی پایان دوره | Downloadable internal completion certificate |
 
-تمرین حروف و کلمات بدون اعداد است؛ تمرین اعداد جداگانه و اختیاری است. اعداد فارسی، عربی و انگلیسی در ورودی معادل‌سازی می‌شوند. صدا از نوع ضربه کوتاه کلید است.
+حداقل دقت قبولی هر درس ۹۰٪ است. گواهی پایان دوره داخلی و غیررسمی است.
 
-Letter and word lessons exclude digits. Optional number practice accepts Persian, Arabic and ASCII digits. Keystrokes use a short percussive click.
+Lessons require at least 90% accuracy. The completion certificate is informal, not an accredited qualification.
 
-## نصب | Install
+## نصب | Installation
+
+Requirements: Docker + Docker Compose.
+
 ```bash
 git clone https://github.com/emsebi/EMS-LearnType.git
 cd EMS-LearnType
 docker compose up -d --build
 ```
-آدرس پنل / Open: http://SERVER-IP:8095. Use HTTPS through a reverse proxy for remote access (set HTTPS=1 for secure cookies). Back up the typing-data volume. Accounts and lesson progress persist in SQLite. Passwords are hashed.
 
-## مدیر سامانه | Administration
+Open / آدرس پنل: `http://SERVER-IP:8095`
 
-در نصب تازه، اولین صفحه برای ساخت حساب مدیر است. تا آن زمان ثبت‌نام عادی غیرفعال است. پس از ورود، مدیر می‌تواند کاربران را ایجاد، غیرفعال، فعال، حذف یا رمز آن‌ها را ریست کند. حذف کاربر، سوابق آموزشی همان کاربر را نیز حذف می‌کند.
+## راه‌اندازی مدیر | First-run setup
 
-On a fresh installation, create the administrator in the first-run screen before making the instance accessible to others. Existing databases are migrated without deleting accounts or progress. For existing accounts without an administrator, use the local interactive recovery command:
+- **نصب جدید / Fresh install:** اولین صفحه برای ساخت حساب مدیر است؛ نام کاربری، نام کامل و رمز عبور (حداقل ۸ کاراکتر) را وارد کنید. Create your administrator in the first-run screen before allowing other users to access the instance.
+- **کاربران / Learners:** پس از ساخت مدیر، ثبت‌نام و ورود عادی فعال می‌شود. Regular registration becomes available after administrator setup.
+- **مدیریت / Admin:** پس از ورود مدیر، گزینه مدیریت کاربران نمایش داده می‌شود. Administrators can list, create, enable, disable and delete regular users, reset their passwords and view their lesson progress.
+
+حذف کاربر، پیشرفت همان کاربر را نیز حذف می‌کند. غیرفعال‌سازی پیشرفت را حفظ می‌کند. / Deletion removes the selected user's progress; disabling preserves it.
+
+## بازیابی مدیر | Administrator recovery
+
+برای نصب قدیمی دارای حساب کاربری یا فراموشی رمز مدیر، از ترمینال سرور و داخل پوشه پروژه اجرا کنید:
+
+For a legacy installation with existing accounts, or a forgotten administrator password, run from the project directory on the server:
 
 ```bash
 docker compose exec learntype python app.py admin USERNAME
 ```
 
-Enter the new password twice in the terminal. The selected existing account becomes an administrator and retains its progress. Passwords are never passed as command arguments. Existing login sessions must sign in again after migration. User management is available only to administrators.
+به جای `USERNAME` نام کاربری موجود را وارد کنید. رمز جدید را دو بار در ترمینال وارد کنید. حساب موجود به مدیر تبدیل می‌شود و پیشرفت آموزشی حفظ خواهد شد.
 
-## Prototype
-Letter drills, cumulative words, common words, long and custom text, keyboard hints, synthesized key sounds, WPM, accuracy, dark/light theme, individual accounts and downloadable internal completion certificate. A lesson passes at 90% accuracy. Results are client-reported, not official certification. Browser, keyboard layout and deployment testing pending. Do not expose publicly without rate limiting.
+Replace `USERNAME` with an existing username. Enter the new password twice interactively. The account becomes an administrator without losing its progress.
 
-## حمایت مالی | Support & Donate
-- [Iranian rial support](https://reymit.ir/EMSebi)
-- [Telegram @EMSebi](https://t.me/EMSebi)
+## به‌روزرسانی | Update
+
+```bash
+git pull --ff-only
+docker compose up -d --build
+```
+
+اطلاعات در Volume با نام `typing-data` ذخیره می‌شوند. قبل از به‌روزرسانی بکاپ بگیرید؛ از `docker compose down -v` برای توقف عادی استفاده نکنید، زیرا Volume را حذف می‌کند.
+
+SQLite accounts and progress persist in the Compose volume `typing-data`. Back it up before updating. Do not remove the volume during routine updates.
+
+## امنیت و تست | Security & testing
+
+- Passwords are hashed; admin APIs require administrator authorization. / رمزها هش شده و دسترسی مدیریت محدود به مدیر است.
+- Use on a trusted LAN. For remote access, configure HTTPS and rate limiting on a reverse proxy, and pass `HTTPS=1` to the container environment for secure cookies. / برای دسترسی بیرونی HTTPS و محدودیت درخواست تنظیم کنید.
+- [Docker & browser smoke test — successful](https://github.com/emsebi/EMS-LearnType/actions/runs/46419313575): first-run setup, practice in both languages, digit input and progress restoration. Full admin lifecycle and exact keyboard sound fidelity are not covered by this test.
+
+## سازنده و حمایت مالی | Author & Donate
+
+**EMSebi** · [GitHub](https://github.com/emsebi) · [Telegram @EMSebi](https://t.me/EMSebi)
+
+- [حمایت ریالی | Iranian rial support](https://reymit.ir/EMSebi)
 - BTC: `bc1qy5ktdduz7p23nds67u4tmpa3se4cetxsnurzr0`
-- USDT TRC20: `TTtgCYCdWR8PxdacyWgaRPX6cj4raD2BxH`
+- USDT (TRC20): `TTtgCYCdWR8PxdacyWgaRPX6cj4raD2BxH`
+
+Inspired by the typing-training concept of Typeo; independent implementation and content.
