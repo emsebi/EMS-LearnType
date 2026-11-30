@@ -66,6 +66,27 @@ jobs:
               if(await p.locator('#errors').innerText()!=='0')throw Error('Digit normalization failed '+language);
               if(await p.locator('#target .current').count())throw Error('Digit practice not complete');
             }
+            await p.selectOption('#lang','fa');
+            await p.selectOption('#lesson','long');
+            for(const [width,height] of [[1920,900],[1366,620],[1024,560],[800,480],[390,844]]){
+              await p.setViewportSize({width,height});
+              const layout=await p.evaluate(()=>{
+                const k=document.querySelector('#keyboard').getBoundingClientRect();
+                const t=document.querySelector('#target').getBoundingClientRect();
+                const a=document.querySelector('#next').getBoundingClientRect();
+                return {overflow:document.documentElement.scrollWidth>innerWidth+1,visible:t.top>=0&&k.bottom<=innerHeight+1&&a.bottom<=innerHeight+1};
+              });
+              if(layout.overflow||(width>=800&&!layout.visible))throw Error('Practice layout overflow at '+width+'x'+height+' '+JSON.stringify(layout));
+              if(width===1366||width===1024||width===390)await p.screenshot({path:'practice-'+width+'.png',fullPage:true});
+            }
+            await p.setViewportSize({width:1024,height:560});
+            const passage=await p.locator('#target').textContent();
+            await p.locator('#target').click();
+            await p.keyboard.type(passage.slice(0,-12),{delay:12});
+            const follows=await p.evaluate(()=>{let a=document.querySelector('#target .current'),t=document.querySelector('#target');if(!a)return false;let r=a.getBoundingClientRect(),b=t.getBoundingClientRect();return r.top>=b.top-1&&r.bottom<=b.bottom+1});
+            if(!follows)throw Error('Current letter is outside practice text viewport');
+            await p.setViewportSize({width:1440,height:1000});
+            await p.selectOption('#lang','en');
             await p.selectOption('#lesson','0');
             const text=await p.locator('#target').innerText();
             await p.locator('#target').click();
