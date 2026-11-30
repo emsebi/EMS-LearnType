@@ -35,9 +35,27 @@ jobs:
             await p.locator('#name').fill('Demo learner');
             await p.locator('#register').click();
             await p.locator('#app').waitFor({state:'visible'});
-            await p.screenshot({path:'persian.png',fullPage:true});
-            await p.selectOption('#lang','en');
-            await p.screenshot({path:'english.png',fullPage:true});
+            for (const language of ['fa','en']) {
+              await p.selectOption('#lang',language);
+              const ok=await p.evaluate(()=>G[lang].every((g,i)=>{const allowed=G[lang].slice(0,i+1).join('');return Array.from({length:10},()=>courseExercise(lang,i)).every(t=>[...t].every(c=>c===' '||allowed.includes(c))&&!/[0-9۰-۹٠-٩]/.test(t))}));
+              if(!ok)throw Error('Invalid course exercise '+language);
+              await p.selectOption('#lesson','words');
+              const sample=await p.locator('#target').textContent();
+              if(/[0-9۰-۹٠-٩]/.test(sample))throw Error('Numbers in common words');
+              await p.locator('#target').click();
+              await p.keyboard.type(sample.slice(0,22),{delay:190});
+              await p.waitForTimeout(300);
+              if(Number(await p.locator('#wpm').innerText())<=0)throw Error('Missing live speed '+language);
+              await p.screenshot({path:language==='fa'?'persian.png':'english.png',fullPage:true});
+              await p.selectOption('#lesson','numbers');
+              const digits=await p.locator('#target').textContent();
+              const converted=digits.replace(/[۰-۹]/g,c=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(c))).replace(/[0-9]/g,c=>language==='en'?'۰۱۲۳۴۵۶۷۸۹'[+c]:c);
+              await p.locator('#target').click();
+              await p.keyboard.type(converted,{delay:40});
+              if(await p.locator('#errors').innerText()!=='0')throw Error('Digit normalization failed '+language);
+              if(await p.locator('#target .current').count())throw Error('Digit practice not complete');
+            }
+            await p.selectOption('#lesson','0');
             const text=await p.locator('#target').innerText();
             await p.locator('#target').click();
             await p.keyboard.type(text,{delay:85});
