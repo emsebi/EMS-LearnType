@@ -1,10 +1,11 @@
 # EMS-LearnType
+**EMS-LearnType** یک برنامه رایگان و مستقل برای یادگیری تایپ ده‌انگشتی فارسی و انگلیسی است؛ هر کاربر حساب جداگانه دارد و می‌تواند آموزش را از درس بعدی ادامه دهد.
+
 Self-hosted Persian and English touch typing trainer by EMSebi. Independent project, inspired by Typeo's training concept, without copying its assets or course content.
 
 ![Original bilingual keyboard guide — تصویر راهنمای صفحه کلید](static/keyboard-guide.svg)
 
 ## معرفی | About
-**EMS-LearnType** یک برنامه رایگان و مستقل برای یادگیری تایپ ده‌انگشتی فارسی و انگلیسی است؛ هر کاربر حساب جداگانه دارد و می‌تواند آموزش را از درس بعدی ادامه دهد.
 
 A free, self-hosted touch-typing trainer for Persian and English, with individual accounts and persistent lesson progress.
 
