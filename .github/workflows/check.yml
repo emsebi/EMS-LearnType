@@ -30,6 +30,17 @@ jobs:
             await p.goto('http://localhost:8095/');
             await p.locator('#intro img').waitFor();
             await p.screenshot({path:'welcome.png',fullPage:true});
+            await p.locator('#setupButton').waitFor({state:'visible'});
+            await p.locator('#username').fill('demo-admin');
+            await p.locator('#password').fill('demo-admin-password');
+            await p.locator('#name').fill('Demo administrator');
+            await p.locator('#setupButton').click();
+            await p.locator('#adminOpen').waitFor({state:'visible'});
+            await p.locator('#adminOpen').click();
+            await p.locator('#adminPanel').waitFor({state:'visible'});
+            await p.screenshot({path:'admin.png',fullPage:true});
+            await p.locator('#logout').click();
+            await p.locator('#register').waitFor({state:'visible'});
             await p.locator('#username').fill('smoke-test');
             await p.locator('#password').fill('smoke-password-123');
             await p.locator('#name').fill('Demo learner');
