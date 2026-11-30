@@ -16,7 +16,8 @@ A lightweight, self-hosted, multi-user typing trainer. Learn at your own pace, w
 | --- | --- |
 | آموزش مرحله‌ای حروف فارسی و انگلیسی | Progressive Persian & English letter lessons |
 | تمرین کلمات واقعی با حروف آموزش‌داده‌شده | Real words using learned letters |
-| کلمات پرکاربرد، متن طولانی و متن دلخواه | Common words, long passages and custom text |
+| بانک گسترده کلمات، متن آموزشی طولانی و متن دلخواه | Extended vocabulary, educational passages and custom text |
+| ۳۸ موضوع، ۷۶ متن فارسی و انگلیسی، انتخاب موضوع و طول تمرین | 38 topics, 76 bilingual passages, topic and length selection |
 | کیبورد رنگی و راهنمای انگشت مناسب | Color-coded keyboard and finger hints |
 | نمایش سرعت، دقت، زمان و خطا | Live WPM, accuracy, time and errors |
 | توقف روی حرف اشتباه تا اصلاح آن | Error highlighting and correction |
@@ -30,6 +31,12 @@ A lightweight, self-hosted, multi-user typing trainer. Learn at your own pace, w
 حداقل دقت قبولی هر درس ۹۰٪ است. گواهی پایان دوره داخلی و غیررسمی است.
 
 Lessons require at least 90% accuracy. The completion certificate is informal, not an accredited qualification.
+
+## تمرین پیشرفته | Advanced practice
+
+در بخش متن طولانی، موضوع مورد علاقه و طول تمرین (۱، ۳ یا ۵ متن) را انتخاب کنید. موضوعات شامل علم و طبیعت، فناوری و امنیت، مهارت‌های زندگی، سلامت، سواد مالی و فرهنگ هستند. بانک اولیه شامل ۷۶ متن و بیش از ۴۰۰۰ واژه در مجموع متن‌هاست. کلمات تمرینی نیز از این بانک گسترش یافته‌اند. ترتیب متن‌ها در هر موضوع و زبان روی همان مرورگر چرخشی است و پیش از پایان یک دور دوباره انتخاب نمی‌شوند؛ تغییر موضوع ممکن است باعث تکرار متن مشترک شود. منابع آموزشی در کنار متن‌های دارای مرجع نمایش داده می‌شوند.
+
+Choose a topic and one, three or five passages in long-text mode. The offline library contains 76 original bilingual educational passages across six categories, with source links where applicable. Vocabulary practice draws from the expanded library. Reading rotation is stored locally per account, language and topic on the current browser.
 
 ## نصب | Installation
 
@@ -85,6 +92,8 @@ SQLite accounts and progress persist in the Compose volume `typing-data`. Back i
 ## سازنده و حمایت مالی | Author & Donate
 
 **EMSebi** · [GitHub](https://github.com/emsebi) · [Telegram @EMSebi](https://t.me/EMSebi)
+
+⭐ [Star on GitHub | با ستاره دادن از پروژه حمایت کنید](https://github.com/emsebi/EMS-LearnType)
 
 - [حمایت ریالی | Iranian rial support](https://reymit.ir/EMSebi)
 - BTC: `bc1qy5ktdduz7p23nds67u4tmpa3se4cetxsnurzr0`
