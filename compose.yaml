@@ -1,0 +1,10 @@
+services:
+  learntype:
+    build: .
+    ports:
+      - "8095:8080"
+    volumes:
+      - typing-data:/data
+    restart: unless-stopped
+volumes:
+  typing-data:
