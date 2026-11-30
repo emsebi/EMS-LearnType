@@ -68,6 +68,19 @@ jobs:
             }
             await p.selectOption('#lang','fa');
             await p.selectOption('#lesson','long');
+            const corpus=await p.evaluate(()=>({topics:READING_LIBRARY.length,fa:advancedWords('fa').length,en:advancedWords('en').length,valid:READING_LIBRARY.every(e=>e.text.fa.split(/\s+/).length>=40&&e.text.en.split(/\s+/).length>=40)}));
+            if(corpus.topics<35||corpus.fa<500||corpus.en<700||!corpus.valid)throw Error('Insufficient practice library '+JSON.stringify(corpus));
+            await p.selectOption('#readingLength','1');
+            const rotation=await p.evaluate(()=>{readingBags.clear();localStorage.removeItem('ems-reading-v1:'+encodeURIComponent(user.username)+':'+lang+':all');let seen=new Set();for(let i=0;i<READING_LIBRARY.length;i++)seen.add(educationalReading());return seen.size});
+            if(rotation!==corpus.topics)throw Error('Reading repeats before complete cycle');
+            await p.selectOption('#readingLength','5');
+            if((await p.locator('#target').textContent()).split(/\s+/).length<200)throw Error('Long practice too short');
+            await p.selectOption('#readingCategory','tech');
+            if(!await p.locator('#readingTools').isVisible())throw Error('Topic selection not visible');
+            await p.selectOption('#readingCategory','all');
+            await p.selectOption('#readingLength','3');
+            const star=await p.locator('.repo-star').getAttribute('href');
+            if(star!=='https://github.com/emsebi/EMS-LearnType')throw Error('GitHub star link missing');
             for(const [width,height] of [[1920,900],[1366,620],[1024,560],[800,480],[390,844]]){
               await p.setViewportSize({width,height});
               const layout=await p.evaluate(()=>{
