@@ -40,19 +40,44 @@ Choose a topic and one, three or five passages in long-text mode. The offline li
 
 ## نصب | Installation
 
-Requirements: Docker + Docker Compose.
+روی ماشین خام Ubuntu/Debian، Git را نصب و اسکریپت نصب را اجرا کنید. در صورت وجود بسته‌های سازگار در مخزن سیستم‌عامل، اسکریپت Docker و Compose v2 را نصب می‌کند؛ در غیر این صورت نصب رسمی Compose v2 لازم است.
+
+On a fresh Ubuntu/Debian machine, install Git and run the interactive installer. It installs Docker and Compose v2 when supported by the distribution packages.
 
 ```bash
+sudo apt update && sudo apt install -y git
 git clone https://github.com/emsebi/EMS-LearnType.git
 cd EMS-LearnType
+sudo bash install.sh
+```
+
+اسکریپت پورت (پیش‌فرض 8095)، نام کاربری مدیر، نام نمایشی و رمز عبور را می‌پرسد. رمز مخفی و دو بار دریافت می‌شود. حساب قبلی در اجرای دوباره تغییر نمی‌کند.
+
+The installer prompts for the panel port (default 8095), administrator username, display name and hidden password confirmation on a fresh install. Existing accounts are not overwritten.
+
+Open / آدرس پنل: `http://SERVER-IP:PORT`
+
+### تغییر پورت | Change port
+
+```bash
+sudo bash install.sh port
+```
+
+پورت در فایل محلی `.env` ذخیره می‌شود. همان پوشه و همان نام پروژه Compose را حفظ کنید تا Volume موجود باقی بماند. تغییر نام کاربری، نام نمایشی و رمز مدیر از بخش Admin → Administrator settings با تایید رمز فعلی امکان‌پذیر است.
+
+The port is persisted in local `.env`. Keep the same Compose project name and directory to reuse the existing data volume. Administrator settings in the web panel support username, display name and password changes after current-password verification.
+
+### نصب دستی | Manual Docker setup
+
+```bash
 docker compose up -d --build
 ```
 
-Open / آدرس پنل: `http://SERVER-IP:8095`
+در نصب دستی بدون مدیر، اولین صفحه وب ساخت مدیر است. Complete setup before allowing other users to access the instance.
 
 ## راه‌اندازی مدیر | First-run setup
 
-- **نصب جدید / Fresh install:** اولین صفحه برای ساخت حساب مدیر است؛ نام کاربری، نام کامل و رمز عبور (حداقل ۸ کاراکتر) را وارد کنید. Create your administrator in the first-run screen before allowing other users to access the instance.
+- **نصب دستی جدید / Fresh manual install:** اولین صفحه برای ساخت حساب مدیر است؛ نام کاربری، نام کامل و رمز عبور (حداقل ۸ کاراکتر) را وارد کنید. Create your administrator in the first-run screen before allowing other users to access the instance.
 - **کاربران / Learners:** پس از ساخت مدیر، ثبت‌نام و ورود عادی فعال می‌شود. Regular registration becomes available after administrator setup.
 - **مدیریت / Admin:** پس از ورود مدیر، گزینه مدیریت کاربران نمایش داده می‌شود. Administrators can list, create, enable, disable and delete regular users, reset their passwords and view their lesson progress.
 
@@ -75,8 +100,7 @@ Replace `USERNAME` with an existing username. Enter the new password twice inter
 ## به‌روزرسانی | Update
 
 ```bash
-git pull --ff-only
-docker compose up -d --build
+sudo bash install.sh update
 ```
 
 اطلاعات در Volume با نام `typing-data` ذخیره می‌شوند. قبل از به‌روزرسانی بکاپ بگیرید؛ از `docker compose down -v` برای توقف عادی استفاده نکنید، زیرا Volume را حذف می‌کند.
