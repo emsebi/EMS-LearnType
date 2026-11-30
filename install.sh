@@ -45,7 +45,12 @@ while true; do
   port="${port:-$default}"
   if [[ ! "$port" =~ ^[0-9]{1,5}$ ]] || (( 10#$port < 1 || 10#$port > 65535 )); then echo "Enter a port from 1 to 65535."; continue; fi
   port="$((10#$port))"
-  if [[ "$port" != "$current" ]] && command -v ss >/dev/null && [[ -n "$(ss -H -ltn "sport = :$port" 2>/dev/null)" ]]; then echo "Port $port is already listening. Choose another."; continue; fi
+  if [[ "$port" != "$current" ]]; then
+    if { command -v ss >/dev/null && [[ -n "$(ss -H -ltn "sport = :$port" 2>/dev/null)" ]]; } || docker ps --format '{{.Ports}}' | grep -Eq ":$port->"; then
+      echo "Port $port is already in use. Choose another."
+      continue
+    fi
+  fi
   break
 done
 # Prepare the database before exposing the new installation over HTTP.
