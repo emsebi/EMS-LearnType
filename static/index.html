@@ -76,6 +76,24 @@ body.practicing main{padding:8px}
 #readingMeta{font-size:12px;min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #readingSources{white-space:nowrap;font-size:12px;display:flex;gap:5px}
 @media(max-width:659px){.reading-tools{flex-wrap:wrap}#readingMeta{flex-basis:50%}#readingSources{margin-inline-start:auto}}
+
+@media(min-width:660px) and (max-height:510px){
+body.practicing main{padding:4px 10px}
+body.practicing header{padding-bottom:3px}
+.practice-tools{margin:3px 0;gap:4px}
+#app .panel{margin:3px 0;padding:4px 8px}
+#target{height:74px;line-height:1.45}
+#stats small{margin:0}
+#stats b{font-size:17px}
+.key{height:22px;font-size:15px}
+.keyrow{margin:2px 0}
+.reading-tools{margin:2px 0;gap:4px}
+.reading-tools select{font-size:11px;padding:2px 4px}
+.practice-hints{min-height:16px;gap:3px 12px}
+.practice-hints p{font-size:11px;margin:0}
+.practice-actions{margin-top:2px}
+body.practicing footer{margin:3px 0;padding:2px 6px}
+}
 </style><main><header><h1>EMS-LearnType</h1><div class="flex"><button id="theme">◐</button><button id="adminOpen" hidden>مدیریت کاربران / Admin</button><button id="logout" hidden>خروج / Sign out</button></div></header>
 <section id="intro" class="hero"><div><span class="pill">فارسی + English</span><h2>ده‌انگشتی، دقیق و سریع</h2><strong class="en">Learn touch typing. Build speed and accuracy.</strong><p>حروف را مرحله‌به‌مرحله یاد بگیر، سپس کلمات و متن‌های واقعی را تمرین کن.</p><p class="en">Start with letters, then practice real words and full paragraphs. Your progress is saved.</p><span class="pill">تمرین / Practice</span><span class="pill">پیشرفت / Progress</span><span class="pill">گواهی / Certificate</span></div><img src="/static/keyboard-guide.svg" alt="راهنمای تصویری کیبورد فارسی و انگلیسی / Bilingual keyboard guide"></section><section id="login"><h2 id="loginTitle">مسیر یادگیری خودت را شروع کن <span class="en">Start your own learning journey</span></h2><form id="auth"><div class="flex"><input id="username" dir="ltr" placeholder="نام کاربری / Username" required autocomplete="username" autocapitalize="off" spellcheck="false"><input id="password" dir="ltr" type="password" autocomplete="current-password" placeholder="رمز عبور / Password" required minlength="8"><label><input id="showPassword" type="checkbox"> نمایش رمز</label><input id="name" placeholder="نام کامل برای ثبت‌نام"><button id="signin" type="submit" class="primary">ورود / Sign in</button><button id="setupButton" type="button" class="primary" hidden>ساخت مدیر / Create admin</button><button type="button" id="register">ثبت‌نام / Register</button></div></form><p id="message" role="status"></p><p id="setupHelp" class="muted" hidden></p></section>
 <div id="app" hidden><div class="flex practice-tools"><h2 id="welcome"></h2><select id="lang"><option value="fa">فارسی</option><option value="en">English</option></select><select id="lesson"></select><button id="restart">تمرین تازه / New practice</button><label><input type="checkbox" id="sound" checked> صدای کلید / Sound</label></div><div id="courseProgress" class="course-progress"><p id="status" class="muted"></p><progress id="progress"></progress></div><div id="readingTools" class="reading-tools" hidden><select id="readingCategory" aria-label="موضوع / Topic"></select><select id="readingLength" aria-label="طول متن / Length"><option value="1">۱ متن / 1 passage</option><option value="3" selected>۳ متن / 3 passages</option><option value="5">۵ متن / 5 passages</option></select><span id="readingMeta" class="muted"></span><span id="readingSources"></span></div><div id="stats" class="panel"><div>سرعت <small>Speed</small><b id="wpm">0</b> WPM</div><div>دقت <small>Accuracy</small><b id="accuracy">100</b>%</div><div>خطا <small>Errors</small><b id="errors">0</b></div><div>زمان <small>Time</small><b id="time">0</b></div></div><textarea id="custom" hidden placeholder="متن دلخواه"></textarea><div id="target" class="panel" tabindex="0"></div><input id="capture" autocomplete="off" spellcheck="false"><div id="keyboard" class="panel"></div><div class="practice-hints"><p id="hint" class="lesson-help"></p><p class="muted lesson-help" id="finger"></p></div><div class="flex practice-actions"><button id="next">درس بعدی / Next lesson</button><button id="certificate" hidden>گواهی پایان دوره / Certificate</button></div></div>
