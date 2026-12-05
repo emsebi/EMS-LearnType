@@ -71,6 +71,17 @@ jobs:
               if(await p.locator('#target .current').count())throw Error('Digit practice not complete');
             }
             await p.selectOption('#lang','fa');
+            await p.selectOption('#lesson','0');
+            const fingers=await p.evaluate(()=>{
+              const left=document.querySelector('[data-key="ب"]'),right=document.querySelector('[data-key="ت"]');
+              return {left:left.dataset.finger,right:right.dataset.finger,distinct:getComputedStyle(left).getPropertyValue('--finger')!==getComputedStyle(right).getPropertyValue('--finger'),hands:!document.querySelector('.hands-guide').hidden};
+            });
+            if(fingers.left!=='3'||fingers.right!=='4'||!fingers.distinct||!fingers.hands)throw Error('Incorrect home-row finger guide '+JSON.stringify(fingers));
+            await p.screenshot({path:'finger-guide-fa.png',fullPage:true});
+            await p.selectOption('#keyboardLayout','windows');
+            if(await p.locator('[data-key="پ"]').getAttribute('data-finger')!=='7')throw Error('Windows layout missing Peh');
+            await p.selectOption('#keyboardLayout','standard');
+            if(await p.locator('[data-key="پ"]').getAttribute('data-finger')!=='4')throw Error('Standard layout missing Peh');
             await p.selectOption('#lesson','long');
             const corpus=await p.evaluate(()=>({topics:READING_LIBRARY.length,fa:advancedWords('fa').length,en:advancedWords('en').length,valid:READING_LIBRARY.every(e=>e.text.fa.split(/\s+/).length>=40&&e.text.en.split(/\s+/).length>=40)}));
             if(corpus.topics<35||corpus.fa<500||corpus.en<700||!corpus.valid)throw Error('Insufficient practice library '+JSON.stringify(corpus));
@@ -100,8 +111,26 @@ jobs:
             const passage=await p.locator('#target').textContent();
             await p.locator('#target').click();
             await p.keyboard.type(passage.slice(0,-12),{delay:12});
-            const follows=await p.evaluate(()=>{let a=document.querySelector('#target .current'),t=document.querySelector('#target');if(!a)return false;let r=a.getBoundingClientRect(),b=t.getBoundingClientRect();return r.top>=b.top-1&&r.bottom<=b.bottom+1});
+            const follows=await p.evaluate(()=>{
+              const a=letterNodes[pos],t=document.querySelector('#target');if(!a)return false;const r=a.getBoundingClientRect(),b=t.getBoundingClientRect(),lh=parseFloat(getComputedStyle(t).lineHeight);
+              const next=letterNodes.slice(pos+1).find(n=>n.textContent.trim()&&n.getBoundingClientRect().top>r.top+lh*.45);
+              return r.top>=b.top-1&&r.bottom<=b.bottom+1&&(!next||next.getBoundingClientRect().bottom<=b.top+t.clientHeight+1);
+            });
             if(!follows)throw Error('Current letter is outside practice text viewport');
+            await p.selectOption('#readingLength','5');
+            const longPassage=await p.locator('#target').textContent();
+            await p.locator('#target').click();
+            const checkLookahead=()=>p.evaluate(()=>{
+              const a=letterNodes[pos],t=document.querySelector('#target');if(!a)return true;const r=a.getBoundingClientRect(),b=t.getBoundingClientRect(),lh=parseFloat(getComputedStyle(t).lineHeight);
+              const next=letterNodes.slice(pos+1).find(n=>n.textContent.trim()&&n.getBoundingClientRect().top>r.top+lh*.45);
+              return r.top>=b.top-1&&r.bottom<=b.bottom+1&&(!next||next.getBoundingClientRect().bottom<=b.top+t.clientHeight+1);
+            });
+            for(let i=0;i<longPassage.length;i+=40){
+              await p.keyboard.type(longPassage.slice(i,i+40));
+              if(!await checkLookahead())throw Error('Next line hidden at '+i);
+              if(i===80){await p.locator('#sound').click();if(!await p.locator('#capture').evaluate(el=>document.activeElement===el))throw Error('Focus not restored after Sound control');}
+            }
+            if(await p.evaluate(()=>pos!==[...text].length||err!==0))throw Error('Long text stalled or lost characters');
             await p.setViewportSize({width:1440,height:1000});
             await p.selectOption('#lang','en');
             await p.selectOption('#lesson','0');
