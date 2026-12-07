@@ -1,14 +1,53 @@
+<div align="center">
+
 # EMS-LearnType
 
-**آموزش رایگان تایپ ده‌انگشتی فارسی و انگلیسی | Free Persian & English touch typing**
+### آموزش رایگان تایپ ده‌انگشتی فارسی و انگلیسی
+**Free Persian & English Touch Typing**
 
-یک برنامه سبک، مستقل و چندکاربره برای یادگیری تایپ و افزایش سرعت؛ بدون تبلیغات، اشتراک یا نیاز به اینترنت پس از نصب.
+[![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)](#نصب--installation)
+[![Tests](https://github.com/emsebi/EMS-LearnType/actions/workflows/check.yml/badge.svg)](https://github.com/emsebi/EMS-LearnType/actions/workflows/check.yml)
+[![GitHub stars](https://img.shields.io/github/stars/emsebi/EMS-LearnType?style=flat)](https://github.com/emsebi/EMS-LearnType/stargazers)
 
-A lightweight, self-hosted, multi-user typing trainer. Learn at your own pace, without ads or subscriptions.
+**۱۶ درس فارسی · ۱۴ درس انگلیسی · ۷۶ متن آموزشی · گواهی پایان دوره**
 
-![Bilingual keyboard and finger guide](static/keyboard-guide.svg)
+Self-hosted · Offline practice · Multi-user · No subscriptions
 
-[تصاویر واقعی پنل فارسی، انگلیسی و مدیریت کاربران | Real practice & admin screenshots (ZIP)](https://github.com/emsebi/EMS-LearnType/actions/runs/46419313575/artifacts/15377578981)
+[نصب / Install](#نصب--installation) · [مسیر آموزش / Course](#مسیر-آموزش-و-گواهی--learning-path--certificate) · [مدیریت / Admin](#راهاندازی-مدیر--first-run-setup)
+
+</div>
+
+یک برنامه سبک و مستقل برای یادگیری تایپ، افزایش سرعت و مطالعه مطالب آموزشی در حین تمرین.  
+A lightweight trainer for learning touch typing and improving speed while reading useful educational content.
+
+## نمای واقعی برنامه | Screenshots
+
+تصاویر از اجرای خودکار برنامه با حساب آزمایشی تهیه شده‌اند؛ اطلاعات کاربران واقعی نمایش داده نشده است.
+
+**تمرین فارسی و انگلیسی / Persian & English practice**
+
+| فارسی | English |
+| --- | --- |
+| ![Persian typing practice with live WPM](docs/screenshots/persian.png) | ![English typing practice with live WPM](docs/screenshots/english.png) |
+
+<details>
+<summary>راهنمای انگشت‌گذاری، مدیریت و گواهی / Finger guide, administration & certificate</summary>
+
+**راهنمای انگشت‌گذاری / Home-row guidance**
+
+![Persian finger placement](docs/screenshots/finger-guide-fa.png)
+
+**پنل مدیریت / Administration**
+
+![Administrator panel](docs/screenshots/admin.png)
+
+**نمونه گواهی / Sample certificate**
+
+![Sample certificate](docs/screenshots/certificate-sample.png)
+
+</details>
+
+[تمام تصاویر آزمایشی / Full screenshot archive](https://github.com/emsebi/EMS-LearnType/actions/runs/47780431598/artifacts/16041807330)
 
 ## امکانات | Features
 
@@ -131,14 +170,18 @@ SQLite accounts and progress persist in the Compose volume `typing-data`. Back i
 - Use on a trusted LAN. For remote access, configure HTTPS and rate limiting on a reverse proxy, and pass `HTTPS=1` to the container environment for secure cookies. / برای دسترسی بیرونی HTTPS و محدودیت درخواست تنظیم کنید.
 - [Automated release tests / تست‌های خودکار](https://github.com/emsebi/EMS-LearnType/actions): isolated API tests and browser tests covering accounts, course progress, reading library, viewport, typing and certificate download. Fresh-host package installation and human typing experience still require local verification.
 
-## سازنده و حمایت مالی | Author & Donate
+---
 
-**EMSebi** · [GitHub](https://github.com/emsebi) · [Telegram @EMSebi](https://t.me/EMSebi)
+<sub>Inspired by the typing-training concept of Typeo; independent implementation and content.</sub>
 
-⭐ [Star on GitHub | با ستاره دادن از پروژه حمایت کنید](https://github.com/emsebi/EMS-LearnType)
+### سازنده و حمایت مالی | Author & Support
 
-- [حمایت ریالی | Iranian rial support](https://reymit.ir/EMSebi)
+**EMSebi** · [GitHub](https://github.com/emsebi) · [Telegram](https://t.me/EMSebi) · [★ Star](https://github.com/emsebi/EMS-LearnType) · [Donate / حمایت ریالی](https://reymit.ir/EMSebi)
+
+<details>
+<summary>حمایت با ارز دیجیتال / Crypto donations</summary>
+
 - BTC: `bc1qy5ktdduz7p23nds67u4tmpa3se4cetxsnurzr0`
 - USDT (TRC20): `TTtgCYCdWR8PxdacyWgaRPX6cj4raD2BxH`
 
-Inspired by the typing-training concept of Typeo; independent implementation and content.
+</details>
