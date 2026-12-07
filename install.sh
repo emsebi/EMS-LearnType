@@ -2,25 +2,50 @@
 set -Eeuo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 mode="${1:-install}"
-case "$mode" in install|port|update) ;; *) echo "Usage: bash install.sh [install|port|update]" >&2; exit 2;; esac
+case "$mode" in install|port|update|reset-admin|status) ;; *) echo "Usage: bash install.sh [install|port|update|reset-admin USERNAME|status]" >&2; exit 2;; esac
 die(){ printf '%s\n' "$*" >&2; exit 1; }
 as_root(){ if [[ $(id -u) == 0 ]]; then "$@"; else command -v sudo >/dev/null || die "Run as root or install sudo."; sudo "$@"; fi; }
 
+docker_repo(){
+  [[ -r /etc/os-release ]] || die "Cannot identify distribution."
+  . /etc/os-release
+  [[ "$ID" == debian || "$ID" == ubuntu ]] || die "Automatic installation supports Debian and Ubuntu; install Docker manually on other distributions."
+  local suite="${UBUNTU_CODENAME:-${VERSION_CODENAME:-}}"
+  [[ "$suite" =~ ^[a-zA-Z0-9._-]+$ ]] || die "Cannot identify distribution version."
+  as_root apt-get update
+  as_root apt-get install -y ca-certificates curl
+  as_root install -m 0755 -d /etc/apt/keyrings
+  if [[ ! -s /etc/apt/keyrings/docker.asc ]]; then
+    as_root curl -fsSL "https://download.docker.com/linux/$ID/gpg" -o /etc/apt/keyrings/docker.asc
+    as_root chmod a+r /etc/apt/keyrings/docker.asc
+  fi
+  if ! grep -Rqs "download.docker.com/linux/$ID" /etc/apt/sources.list /etc/apt/sources.list.d 2>/dev/null; then
+    printf 'Types: deb\nURIs: https://download.docker.com/linux/%s\nSuites: %s\nComponents: stable\nArchitectures: %s\nSigned-By: /etc/apt/keyrings/docker.asc\n' "$ID" "$suite" "$(dpkg --print-architecture)" | as_root tee /etc/apt/sources.list.d/docker.sources >/dev/null
+  fi
+  as_root apt-get update
+}
 if ! command -v docker >/dev/null || ! docker compose version >/dev/null 2>&1; then
   [[ "$mode" == install ]] || die "Docker and Compose v2 are required."
   command -v apt-get >/dev/null || die "Install Docker and Compose v2 for this Linux distribution first."
-  echo "Installing Docker and Compose v2 from distribution packages..."
-  as_root apt-get update
-  if ! command -v docker >/dev/null; then as_root apt-get install -y docker.io; fi
-  if ! docker compose version >/dev/null 2>&1; then
+  echo "Installing Docker / Compose prerequisites..."
+  if ! command -v docker >/dev/null; then
+    # Fresh host only. Never remove an existing daemon or other containers.
+    docker_repo
+    as_root apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+  else
+    as_root apt-get update
     for package in docker-compose-v2 docker-compose-plugin docker-compose; do
-      if apt-cache show "$package" 2>/dev/null | grep -Eq '^Version: (2:)?2\.'; then
+      if apt-cache show "$package" 2>/dev/null | grep -Eq '^Version: (2:)?(2|[3-9]|[1-9][0-9]+)\.'; then
         as_root apt-get install -y "$package"
         break
       fi
     done
+    if ! docker compose version >/dev/null 2>&1; then
+      docker_repo
+      as_root apt-get install -y docker-compose-plugin
+    fi
   fi
-  docker compose version >/dev/null 2>&1 || die "Compose v2 is unavailable in your distribution packages. Install Docker Compose v2 and rerun: https://docs.docker.com/compose/install/linux/"
+  docker compose version >/dev/null 2>&1 || die "Docker Compose plugin is required."
 fi
 if ! docker info >/dev/null 2>&1; then
   if [[ "$mode" == install ]] && command -v systemctl >/dev/null; then as_root systemctl enable --now docker || true; fi
@@ -32,8 +57,29 @@ if [[ -z "${COMPOSE_PROJECT_NAME:-}" ]]; then
   if (( ${#existing_projects[@]} > 1 )); then die "More than one Compose project uses this checkout; specify COMPOSE_PROJECT_NAME explicitly."; fi
   if (( ${#existing_projects[@]} == 1 )); then export COMPOSE_PROJECT_NAME="${existing_projects[0]}"; fi
 fi
+if [[ "$mode" == status ]]; then
+  docker compose ps
+  docker compose port learntype 8080
+  exit
+fi
+if [[ "$mode" == reset-admin ]]; then
+  [[ -n "${2:-}" ]] || die "Usage: bash install.sh reset-admin USERNAME"
+  [[ -t 0 ]] || die "Run from an interactive terminal."
+  docker compose exec learntype python app.py admin "$2"
+  exit
+fi
 if [[ "$mode" == update ]]; then
-  git pull --ff-only
+  # Preserve the actual running mapping even for older installs without .env.
+  existing_port="$(docker compose port learntype 8080 2>/dev/null | head -n1 || true)"
+  existing_port="${existing_port##*:}"
+  if [[ -z "${EMS_PANEL_PORT:-}" && ! -f .env && "$existing_port" =~ ^[0-9]+$ ]]; then
+    (umask 077; printf 'EMS_PANEL_PORT=%s\n' "$existing_port" > .env)
+  fi
+  if [[ $(id -u) == 0 && -n "${SUDO_USER:-}" && "$SUDO_USER" != root && "$(stat -c %U .)" == "$SUDO_USER" ]]; then
+    sudo -u "$SUDO_USER" git pull --ff-only
+  else
+    git pull --ff-only
+  fi
   docker compose up -d --build
   docker compose ps
   exit
@@ -78,6 +124,7 @@ export EMS_PANEL_PORT="$port"
 if ! docker compose up -d --no-build; then
   if (( had_env )); then mv "$old" .env; else rm -f .env "$old"; fi
   unset EMS_PANEL_PORT
+  if [[ -n "$current" ]]; then export EMS_PANEL_PORT="$current"; fi
   echo "Port change failed; restored previous configuration. Attempting to restore service." >&2
   docker compose up -d --no-build || true
   exit 1
@@ -87,3 +134,4 @@ docker compose ps
 echo "Panel: http://SERVER-IP:$port"
 echo "Change port later: bash install.sh port"
 echo "Update: bash install.sh update"
+echo "Reset admin: bash install.sh reset-admin USERNAME"
