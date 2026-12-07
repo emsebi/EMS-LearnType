@@ -176,7 +176,7 @@ SQLite accounts and progress persist in the Compose volume `typing-data`. Back i
 
 ### سازنده و حمایت مالی | Author & Support
 
-**EMSebi** · [GitHub](https://github.com/emsebi) · [Telegram](https://t.me/EMSebi) · [★ Star](https://github.com/emsebi/EMS-LearnType) · [Donate / حمایت ریالی](https://reymit.ir/EMSebi)
+**Ebrahim Mamani / ابراهیم مامانی (EMSebi)** · [GitHub](https://github.com/emsebi) · [Telegram](https://t.me/EMSebi) · [★ Star](https://github.com/emsebi/EMS-LearnType) · [Donate / حمایت ریالی](https://reymit.ir/EMSebi)
 
 <details>
 <summary>حمایت با ارز دیجیتال / Crypto donations</summary>
