@@ -15,6 +15,10 @@ jobs:
         run: |
           bash -n install.sh
           EMS_PANEL_PORT=18095 docker compose config | grep 'published: "18095"'
+      - name: Test release APIs in isolated SQLite
+        run: |
+          python3 -m pip install -r requirements.txt
+          python3 -m unittest discover -s tests -v
       - run: docker compose up -d --build
       - run: |
           for n in $(seq 1 30); do curl -fsS http://localhost:8095/ && break; sleep 2; done
@@ -42,6 +46,18 @@ jobs:
             await p.locator('#adminOpen').waitFor({state:'visible'});
             await p.locator('#adminOpen').click();
             await p.locator('#adminPanel').waitFor({state:'visible'});
+            await p.locator('#newUsername').fill('second-admin');
+            await p.locator('#newName').fill('Second administrator');
+            await p.locator('#newPassword').fill('second-test-password');
+            await p.selectOption('#newRole','admin');
+            await p.locator('#createUser button').click();
+            await p.locator('#userTable').getByText('second-admin',{exact:true}).waitFor();
+            await p.locator('summary').filter({hasText:'Reading library'}).click();
+            await p.locator('#readingTitle').fill('Test educational passage');
+            await p.selectOption('#readingLang','en');
+            await p.locator('#readingBody').fill('Learning a useful skill requires patience and regular practice.');
+            await p.locator('#readingForm button[type=submit]').click();
+            await p.locator('#readingList').getByText('EN · Test educational passage',{exact:true}).waitFor();
             await p.screenshot({path:'admin.png',fullPage:true});
             await p.locator('#logout').click();
             await p.locator('#register').waitFor({state:'visible'});
@@ -50,6 +66,26 @@ jobs:
             await p.locator('#name').fill('Demo learner');
             await p.locator('#register').click();
             await p.locator('#app').waitFor({state:'visible'});
+            await p.selectOption('#lang','en');
+            await p.selectOption('#lesson','long');
+            await p.selectOption('#readingCategory','added');
+            if(!(await p.locator('#target').textContent()).includes('Learning a useful skill requires'))throw Error('Admin passage missing from learner library');
+            await p.selectOption('#readingCategory','all');
+            await p.selectOption('#lesson','0');
+            await p.locator('#courseDetails').click();
+            await p.locator('#certificatePreview').click();
+            await p.locator('#certificateSample').waitFor({state:'visible'});
+            await p.locator('#certificateSample').screenshot({path:'certificate-sample.png'});
+            if(await p.locator('#examStart').isEnabled())throw Error('Exam unlocked before lessons');
+            await p.locator('#courseClose').click();
+            const retryText=await p.locator('#target').textContent();
+            await p.locator('#target').click();
+            await p.keyboard.type('xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx');
+            await p.keyboard.type(retryText,{delay:75});
+            await p.waitForFunction(()=>finishState&&!finishState.saving);
+            if(await p.evaluate(()=>finishState.passed))throw Error('Poor accuracy passed');
+            await p.keyboard.press('Space');
+            if(await p.locator('#lesson').inputValue()!=='0'||await p.locator('#target').textContent()!==retryText)throw Error('Retry did not keep same lesson/text');
             for (const language of ['fa','en']) {
               await p.selectOption('#lang',language);
               const ok=await p.evaluate(()=>G[lang].every((g,i)=>{const allowed=G[lang].slice(0,i+1).join('');return Array.from({length:10},()=>courseExercise(lang,i)).every(t=>[...t].every(c=>c===' '||allowed.includes(c))&&!/[0-9۰-۹٠-٩]/.test(t))}));
@@ -142,6 +178,29 @@ jobs:
             await p.locator('#app').waitFor({state:'visible'});
             await p.selectOption('#lang','en');
             if(await p.locator('#lesson').inputValue()!=='1')throw Error('Progress was not restored');
+            const secondLesson=await p.locator('#target').textContent();
+            await p.locator('#target').click();
+            await p.keyboard.type(secondLesson,{delay:90});
+            await p.waitForFunction(()=>finishState&&!finishState.saving);
+            if(!await p.evaluate(()=>finishState.passed))throw Error('Passing result not accepted');
+            await p.keyboard.press('Space');
+            if(await p.locator('#lesson').inputValue()!=='2')throw Error('Space did not advance');
+            // Seed only the isolated CI user's remaining lessons, then use the real browser exam.
+            for(let i=2;i<14;i++){const res=await p.request.post('http://localhost:8095/api/progress',{data:{lang:'en',lesson:i,wpm:30,accuracy:98}});if(!res.ok())throw Error('Test fixture failed')}
+            await p.reload();
+            await p.locator('#app').waitFor({state:'visible'});
+            await p.selectOption('#lang','en');
+            if(await p.locator('#lesson').inputValue()!=='exam')throw Error('Final exam unavailable');
+            const exam=await p.locator('#target').textContent();
+            await p.locator('#target').click();
+            await p.keyboard.type(exam,{delay:35});
+            await p.waitForFunction(()=>finishState&&!finishState.saving);
+            if(!await p.evaluate(()=>finishState.passed&&courseSummary.en.certificate))throw Error('Certificate not earned');
+            const download=p.waitForEvent('download');
+            await p.locator('#certificate').click({force:true});
+            const file=await download;
+            if(file.suggestedFilename()!=='EMS-LearnType-en-certificate.png')throw Error('Wrong certificate filename');
+            await p.keyboard.press('Space');
             await b.close();
           })().catch(e=>{console.error(e);process.exit(1)});
           JS
