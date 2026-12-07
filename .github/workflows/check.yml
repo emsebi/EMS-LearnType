@@ -196,11 +196,13 @@ jobs:
             await p.keyboard.type(exam,{delay:35});
             await p.waitForFunction(()=>finishState&&!finishState.saving);
             if(!await p.evaluate(()=>finishState.passed&&courseSummary.en.certificate))throw Error('Certificate not earned');
+            await p.keyboard.press('Space');
+            await p.locator('#courseDialog').waitFor({state:'visible'});
             const download=p.waitForEvent('download');
-            await p.locator('#certificate').click({force:true});
+            await p.locator('#certificateDownload').click();
             const file=await download;
             if(file.suggestedFilename()!=='EMS-LearnType-en-certificate.png')throw Error('Wrong certificate filename');
-            await p.keyboard.press('Space');
+            await file.saveAs('certificate-earned.png');
             await b.close();
           })().catch(e=>{console.error(e);process.exit(1)});
           JS
