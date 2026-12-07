@@ -26,23 +26,41 @@ A lightweight, self-hosted, multi-user typing trainer. Learn at your own pace, w
 | حساب مستقل و ذخیره پیشرفت هر کاربر | Individual accounts and saved progress |
 | تم روشن و تاریک | Light and dark themes |
 | تنظیم خودکار صفحه تمرین بر اساس عرض و ارتفاع پنجره | Responsive practice layout for different viewport sizes |
-| تصویر گواهی داخلی پایان دوره | Downloadable internal completion certificate |
+| پایان تمرین با صدای دینگ و ادامه یا تکرار با Space | Completion chime and Space to continue or retry |
+| نمایش درصد پیشرفت، درس‌های مانده و نتیجه هر درس | Course progress, remaining lessons and scores |
+| آزمون نهایی و گواهی شخصی PNG با شناسه و تاریخ | Final exam and personalized PNG certificate with ID/date |
+| چند مدیر، گزارش عملکرد و افزودن متن توسط مدیر | Multiple administrators, performance summaries and editable reading library |
 
-حداقل دقت قبولی هر درس ۹۰٪ است. گواهی پایان دوره داخلی و غیررسمی است.
+## مسیر آموزش و گواهی | Learning path & certificate
 
-Lessons require at least 90% accuracy. The completion certificate is informal, not an accredited qualification.
+| مرحله / Stage | سرعت حداقل / Min WPM | دقت / Accuracy |
+| --- | ---: | ---: |
+| درس ۱ تا ۴ / Lessons 1–4 | 8 | 90% |
+| درس ۵ تا ۹ / Lessons 5–9 | 12 | 90% |
+| درس ۱۰ تا پایان / Lessons 10 onward | 18 | 90% |
+| آزمون نهایی / Final exam | 25 | 95% |
+
+دوره فارسی ۱۶ درس و انگلیسی ۱۴ درس دارد. انگشت‌گذاری و چیدمان فارسی استاندارد/ویندوز، تمرین حروف، کلمات و متن آموزشی در دسترس است. بعد از هر تمرین صدای پایان پخش می‌شود. Space پس از ذخیره نتیجه، در صورت قبولی به اولین درس تکمیل‌نشده (یا آزمون) می‌رود؛ در صورت عدم قبولی همان متن را تکرار می‌کند. تمرین آزاد و اختیاری در پیشرفت رسمی درس‌ها حساب نمی‌شود. نتیجه تلاش‌ها ذخیره می‌شود.
+
+The course has 16 Persian and 14 English lessons. Guided finger placement, per-finger colours and keyboard layouts are included. After a passage ends, Space advances to the next unfinished lesson if passed, or retries the same passage if not. Free practice is recorded separately.
+
+پس از تکمیل تمام درس‌های همان زبان، آزمون نهایی فعال می‌شود. با قبولی، گواهی PNG شامل نام کاربر، زبان، سرعت، دقت، تاریخ و شناسه ذخیره می‌شود. نمونه گواهی پیش از آزمون با علامت SAMPLE در بخش مسیر و گواهی قابل مشاهده است. گواهی داخلی و غیررسمی است؛ داده‌های تایپ از مرورگر دریافت می‌شوند و برای احراز مهارت رسمی یا نظارت آزمون مناسب نیست.
+
+A final exam unlocks after all lessons in that language. Pass it to download a personalized PNG certificate. Preview a watermarked sample at any time via Course. Results are client-reported; this is a motivational internal certificate, not an accredited or proctored qualification.
+
+Existing completed lessons are retained when upgrading.
 
 ## تمرین پیشرفته | Advanced practice
 
 در بخش متن طولانی، موضوع مورد علاقه و طول تمرین (۱، ۳ یا ۵ متن) را انتخاب کنید. موضوعات شامل علم و طبیعت، فناوری و امنیت، مهارت‌های زندگی، سلامت، سواد مالی و فرهنگ هستند. بانک اولیه شامل ۷۶ متن و بیش از ۴۰۰۰ واژه در مجموع متن‌هاست. کلمات تمرینی نیز از این بانک گسترش یافته‌اند. ترتیب متن‌ها در هر موضوع و زبان روی همان مرورگر چرخشی است و پیش از پایان یک دور دوباره انتخاب نمی‌شوند؛ تغییر موضوع ممکن است باعث تکرار متن مشترک شود. منابع آموزشی در کنار متن‌های دارای مرجع نمایش داده می‌شوند.
 
-Choose a topic and one, three or five passages in long-text mode. The offline library contains 76 original bilingual educational passages across six categories, with source links where applicable. Vocabulary practice draws from the expanded library. Reading rotation is stored locally per account, language and topic on the current browser.
+Choose a topic and one, three or five passages in long-text mode. The offline library contains 76 original bilingual educational passages across six categories, with source links where applicable. Administrators can add, edit and delete additional passages in either language; learners can select Added passages. Vocabulary practice draws from the expanded library. Reading rotation is stored locally per account, language and topic on the current browser.
 
 ## نصب | Installation
 
-روی ماشین خام Ubuntu/Debian، Git را نصب و اسکریپت نصب را اجرا کنید. در صورت وجود بسته‌های سازگار در مخزن سیستم‌عامل، اسکریپت Docker و Compose v2 را نصب می‌کند؛ در غیر این صورت نصب رسمی Compose v2 لازم است.
+روی ماشین خام Ubuntu/Debian، Git را نصب و اسکریپت نصب را اجرا کنید. اسکریپت در صورت نیاز Docker و افزونه Compose را از مخازن رسمی نصب می‌کند؛ سرویس‌های قبلی Docker حذف نمی‌شوند.
 
-On a fresh Ubuntu/Debian machine, install Git and run the interactive installer. It installs Docker and Compose v2 when supported by the distribution packages.
+On a fresh Ubuntu/Debian machine, install Git and run the interactive installer. It installs Docker and the Compose plugin from distribution or official Docker repositories as needed, without deliberately removing an existing Docker engine.
 
 ```bash
 sudo apt update && sudo apt install -y git
@@ -79,9 +97,9 @@ docker compose up -d --build
 
 - **نصب دستی جدید / Fresh manual install:** اولین صفحه برای ساخت حساب مدیر است؛ نام کاربری، نام کامل و رمز عبور (حداقل ۸ کاراکتر) را وارد کنید. Create your administrator in the first-run screen before allowing other users to access the instance.
 - **کاربران / Learners:** پس از ساخت مدیر، ثبت‌نام و ورود عادی فعال می‌شود. Regular registration becomes available after administrator setup.
-- **مدیریت / Admin:** پس از ورود مدیر، گزینه مدیریت کاربران نمایش داده می‌شود. Administrators can list, create, enable, disable and delete regular users, reset their passwords and view their lesson progress.
+- **مدیریت / Admin:** پس از ورود مدیر، گزینه مدیریت کاربران نمایش داده می‌شود. Administrators can create users or additional administrators, enable/disable or delete other accounts, reset their passwords and view separate Persian/English progress, best speed, accuracy and certificate status. The current administrator account is protected from self-deletion.
 
-حذف کاربر، پیشرفت همان کاربر را نیز حذف می‌کند. غیرفعال‌سازی پیشرفت را حفظ می‌کند. / Deletion removes the selected user's progress; disabling preserves it.
+مدیر می‌تواند کاربر عادی یا مدیر دوم بسازد، رمز دیگران را ریست کند و درصد پیشرفت، بهترین سرعت، میانگین دقت و وضعیت گواهی را ببیند. حذف کاربر، پیشرفت همان کاربر را نیز حذف می‌کند. غیرفعال‌سازی پیشرفت را حفظ می‌کند. / Deletion removes the selected user's progress; disabling preserves it.
 
 ## بازیابی مدیر | Administrator recovery
 
@@ -90,7 +108,7 @@ docker compose up -d --build
 For a legacy installation with existing accounts, or a forgotten administrator password, run from the project directory on the server:
 
 ```bash
-docker compose exec learntype python app.py admin USERNAME
+sudo bash install.sh reset-admin USERNAME
 ```
 
 به جای `USERNAME` نام کاربری موجود را وارد کنید. رمز جدید را دو بار در ترمینال وارد کنید. حساب موجود به مدیر تبدیل می‌شود و پیشرفت آموزشی حفظ خواهد شد.
@@ -111,7 +129,7 @@ SQLite accounts and progress persist in the Compose volume `typing-data`. Back i
 
 - Passwords are hashed; admin APIs require administrator authorization. / رمزها هش شده و دسترسی مدیریت محدود به مدیر است.
 - Use on a trusted LAN. For remote access, configure HTTPS and rate limiting on a reverse proxy, and pass `HTTPS=1` to the container environment for secure cookies. / برای دسترسی بیرونی HTTPS و محدودیت درخواست تنظیم کنید.
-- [Docker & browser smoke test — successful](https://github.com/emsebi/EMS-LearnType/actions/runs/46419313575): first-run setup, practice in both languages, digit input and progress restoration. Full admin lifecycle and exact keyboard sound fidelity are not covered by this test.
+- [Automated release tests / تست‌های خودکار](https://github.com/emsebi/EMS-LearnType/actions): isolated API tests and browser tests covering accounts, course progress, reading library, viewport, typing and certificate download. Fresh-host package installation and human typing experience still require local verification.
 
 ## سازنده و حمایت مالی | Author & Donate
 
