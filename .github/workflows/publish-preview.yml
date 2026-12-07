@@ -1,0 +1,35 @@
+name: Publish demo screenshots
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-preview.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: browser-screenshots
+          run-id: 47780431598
+          github-token: ${{ github.token }}
+          path: preview
+      - name: Copy verified synthetic demo screenshots
+        run: |
+          set -eu
+          mkdir -p docs/screenshots
+          for image in welcome persian english finger-guide-fa admin certificate-sample; do
+            test -s "preview/$image.png"
+            cp "preview/$image.png" "docs/screenshots/$image.png"
+          done
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/screenshots
+          if ! git diff --cached --quiet; then
+            git commit -m 'docs: publish real demo screenshots'
+            git push origin HEAD:main
+          fi
